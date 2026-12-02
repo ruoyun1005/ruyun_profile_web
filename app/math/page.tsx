@@ -9,36 +9,38 @@ export default function Math() {
     {
       num: '1',
       title: 'Mathematical Structure and Geometric Foundations of Bézier Curves',
-      desc: '探討 Bézier 曲線背後的數學結構，從仿射幾何出發，推導出 de Casteljau 演算法與一般 Bézier 曲線公式，並實作互動視覺化工具驗證幾何性質。',
+      desc: '從仿射幾何出發，系統性推導 de Casteljau 演算法與一般 Bézier 曲線公式，並分析凸包性、仿射不變性與細分等幾何性質；同時開發網頁互動工具，讓使用者拖曳控制點即時驗證這些性質。',
       tags: ['Curves', 'Geometry', 'Visualization'],
       demo: 'https://ruoyun1005.github.io/CAGD-Bezier-Curve-Visualization/',
       poster: '/media/math-poster.png',
+      advisor: 'Prof. Pu-Zhao Kow',
     },
     {
       num: '2',
       title: 'Geometric Foundations of Freeform B-Spline Patches', 
-      desc: '將 B-spline 曲線的數學結構延伸至三維曲面，以張量積方式實作參數曲面，並透過互動式視覺化工具即時觀察控制點對曲面形狀的影響。',
+      desc: '將 B-spline 曲線的理論延伸至三維，以張量積建構參數曲面，探討節點向量與局部控制性對曲面形狀的影響；並實作 3D 互動工具，即時呈現控制網格與曲面的對應關係。',
       tags: ['Surface', '3D', 'B-Spline'],
       demo: 'https://b-spline-patches.vercel.app/',
-      poster: '/media/math-poster-2.png', 
+      poster: '/media/math-poster-2.png',
+      advisor: 'Prof. Pu-Zhao Kow',
     },
-  ];
+    {
+      num: '3',
+      title: 'Soft Body Dynamics Simulation',
+      desc: '以 C++ 與 OpenGL 實作的 3D 質點－彈簧軟體模擬器，參考 Desbrun、Schröder 與 Barr（1999）〈Interactive Animation of Structured Deformable Objects〉。將物體離散成質點與彈簧網格，計算彈簧回復力、重力與碰撞反彈，並以數值積分逐步推進物體的變形與運動。',
+      tags: ['Mass-Spring', 'Numerical Integration', 'C++ / OpenGL'],
+      repo: 'https://github.com/ruoyun1005/Soft-Body-Dynamics-Simulation',
+      media: '/media/softbody-demo.gif',
+    },
+  ] as { num: string; title: string; desc: string; tags: string[]; demo?: string; poster?: string; repo?: string; media?: string; advisor?: string }[];
 
   return (
     <>
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          backgroundImage: "url('/media/math-bg.svg')",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "1200px",
-        }}
-      />
 
       {/* Lightbox */}
       {open !== null && projects[open].poster && (
         <div
-          className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-6 cursor-zoom-out"
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-6 cursor-zoom-out"
           onClick={() => setOpen(null)}
         >
           <img
@@ -50,50 +52,70 @@ export default function Math() {
         </div>
       )}
 
-      <div className="relative z-10 w-full overflow-y-auto p-8">
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 w-full h-full">
+      <div className="relative z-10 w-full overflow-y-auto p-6 sm:p-10">
+        <div className="flex flex-col gap-6 w-full">
           <BackHomeButton />
 
-          <div className="w-full h-full flex flex-col gap-4 p-4">
+          <div className="w-full flex flex-col gap-5 pb-6">
 
             {projects.map((p, i) => (
-              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm shadow-blue-500/20 relative overflow-hidden outline-2 outline-[#E1E9FC] ">
+              <div key={i} className="shrink-0 rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-[var(--line)] bg-[var(--ac-fill)] transition-colors duration-300 hover:border-[#3a3a40]">
                 {/* 背景大數字 */}
-                <div className="absolute right-6 top-1/2 -translate-y-1/4 font-en font-bold text-[120px] leading-none text-[#C9D4EE]/20 select-none pointer-events-none">
+                <div className="absolute right-6 top-1/2 -translate-y-1/4 font-mono2 font-medium text-[120px] leading-none text-[var(--ink)] opacity-[0.06] select-none pointer-events-none">
                   {p.num}
                 </div>
 
-                <div className="relative z-10 max-w-2xl">
+                <div className={`relative z-10 ${p.media ? "grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-8" : "max-w-2xl"}`}>
+                <div className="min-w-0">
                   <div className="section-title uppercase">Mathematical Project</div>
-                  <h2 className="font-en font-bold text-xl text-[#3D4A6B] leading-snug tracking-widest mt-2 mb-3">
+                  <h2 className="font-en font-bold text-[22px] text-[var(--ink)] leading-snug mt-2 mb-3">
                     {p.title}
                   </h2>
-                  <p className="font-zh text-sm text-[#6B7280] leading-relaxed mb-4">
+                  {p.advisor && (
+                    <div className="font-mono2 -mt-1 mb-3 text-[11px] text-[var(--mute)]">Advisor — {p.advisor}・Dept. of Mathematical Sciences, NCCU</div>
+                  )}
+                  <p className="font-zh text-[15px] text-[var(--body)] leading-[1.9] mb-5">
                     {p.desc}
                   </p>
                   <div className="flex flex-wrap gap-2 mb-5">
                     {p.tags.map(t => (
-                      <span key={t} className="font-en text-[10px] tracking-[0.2em] uppercase border border-[#C9D4EE] rounded-full px-3 py-1 text-[#8A97BF]">
+                      <span key={t} className="font-mono2 text-[11px] border border-[var(--line)] rounded-full px-3 py-1 text-[var(--mute)] bg-[var(--ac-fill)]">
                         {t}
                       </span>
                     ))}
                   </div>
                   <div className="flex gap-3 flex-wrap p-2">
-                    <a
-                      href={p.demo}
-                      className="inline-flex items-center gap-2 font-en font-bold text-[16px] tracking-wider border-2 border-[#C9D4EE] rounded-lg px-4 py-2 text-[#4A5568] hover:bg-[#F2F6FF] hover:text-[#3D4A6B] transition-all duration-200"
-                    >
-                      → Open Interactive Demo
-                    </a>
+                    {p.demo && (
+                      <a
+                        href={p.demo}
+                        className="inline-flex min-h-11 items-center gap-2 font-en font-medium text-[15px] rounded-full px-5 bg-[var(--ac)] text-white hover:scale-105 hover:brightness-110 transition-all duration-200"
+                      >
+                        Open Interactive Demo ↗
+                      </a>
+                    )}
+                    {p.repo && (
+                      <a
+                        href={p.repo}
+                        className="inline-flex min-h-11 items-center gap-2 font-en font-medium text-[15px] rounded-full px-5 bg-[var(--ac)] text-white hover:scale-105 hover:brightness-110 transition-all duration-200"
+                      >
+                        View on GitHub ↗
+                      </a>
+                    )}
                     {p.poster && (
                       <button
                         onClick={() => setOpen(i)}
-                        className="inline-flex items-center gap-2 font-en font-bold text-[16px] tracking-wider border-2 border-[#C9D4EE] rounded-lg px-4 py-2 text-[#4A5568] hover:bg-[#F2F6FF] hover:text-[#3D4A6B] transition-all duration-200"
+                        className="inline-flex min-h-11 items-center gap-2 font-en font-medium text-[15px] rounded-full px-5 border border-[var(--line)] text-[var(--ink)] hover:scale-105 hover:border-[var(--ac)] transition-all duration-200 bg-[var(--ac-fill)]"
                       >
-                        → View Research Poster
+                        View Research Poster
                       </button>
                     )}
                   </div>
+                </div>
+                {p.media && (
+                  <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-black/40">
+                    <img src={p.media} alt={`${p.title} 模擬畫面`} className="block h-auto w-full" />
+                  </div>
+                )}
                 </div>
               </div>
             ))}
@@ -101,16 +123,6 @@ export default function Math() {
             
           </div>
         </div>
-        {/* Meta */}
-        <div className=" flex h-px bg-[#C9D4EE]"/>
-        <div className="px-2 pb-2  flex justify-center items-end mt-2">
-              <div className="font-mono text-[10px] text-[#A7B2CC] flex flex-wrap gap-x-12 gap-y-1">
-                <span>Student ── Ru-Yun Luo</span>
-                <span>Advisor ── Prof. Pu-Zhao Kow</span>
-                <span>NCCU Department of Mathematical Science</span>
-              </div>
-            </div>
-
       </div>
     
     </>

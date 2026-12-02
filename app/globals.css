@@ -74,7 +74,7 @@
   font-style: normal;
 }
 .box-shadow {
-  box-shadow: 0 2px 4px -1px rgba(110, 144, 222, 0.305), 0 2px 2px 1px rgba(144, 163, 188, 0.134);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.6);
 }
 
 .show-gradiant {
@@ -86,6 +86,10 @@
 
 .font-en {
   font-family: 'PT Sans Narrow', sans-serif;
+}
+
+.font-mono2 {
+  font-family: var(--font-code), ui-monospace, monospace;
 }
 
 .bold {
@@ -105,41 +109,101 @@
 }
 
 .section-title {
-  font-family: var(--font-en);
+  font-family: 'PT Sans Narrow', sans-serif;
   font-size: 14px;
   letter-spacing: 0.3em;
-  color: #A7B2CC;
+  color: var(--mute);
   font-weight: 700;
   margin-bottom: 8px;
 }
 
 .sub-section-title {
-  font-family: var(--font-en), monospace;
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  color: #A7B2CC;
-  font-weight: 600;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .text {
   font-size: 15px;
   line-height: 1.8;
-  color: #4A5568;
+  color: var(--body);
 }
 
 .date-text {
   font-size: 11px;
-  color: #A7B2CC;
-  letter-spacing: 0.08em;
+  color: var(--mute);
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
 body {
-  /* background: var(--background);
-  color: var(--foreground); */
-  letter-spacing: 0.05em;
-  color: #5C5C77;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+/* ---------- 深色主題色票 ---------- */
+:root {
+  --bg: #161617;
+  --panel: #1d1d1f;
+  --panel-2: #242427;
+  --line: #2e2e32;
+  --ink: #f2f2f0;
+  --body: #c9c9c5;
+  --mute: #8e8e93;
+  --dim: #55555b;
+  --ac: #4B62B9;
+  --ac-fill: color-mix(in srgb, var(--ac) 9%, transparent);
+  --ac-fill-strong: color-mix(in srgb, var(--ac) 16%, transparent);
+  --bg-2: #26262a;
+  --noise-blend: screen;
+  --noise-opacity: 0.07;
+}
+
+/* ---------- 淺色版：沿用原本網站的配色 ---------- */
+html.light {
+  color-scheme: light;
+  --bg: #F2F6FF;
+  --bg-2: #E1E9FC;
+  --panel: #FBFCFE;
+  --panel-2: #F2F6FF;
+  --line: #DCE4F5;
+  --ink: #3D4A6B;
+  --body: #4A5568;
+  --mute: #8A97BF;
+  --dim: #C9D4EE;
+  --ac: #8A97BF;
+  --ac-fill: color-mix(in srgb, var(--ac) 8%, transparent);
+  --ac-fill-strong: color-mix(in srgb, var(--ac) 16%, transparent);
+  --noise-blend: multiply;
+  --noise-opacity: 0.035;
+}
+
+.app-bg {
+  background:
+    radial-gradient(80% 60% at 12% 0%, color-mix(in srgb, var(--ac) 10%, transparent), transparent 60%),
+    radial-gradient(70% 60% at 100% 100%, var(--bg-2), transparent 60%),
+    var(--bg);
+}
+
+.panel {
+  /* 半透明面板：背景與雜訊透出來，再用模糊柔化，避免干擾閱讀 */
+  background: color-mix(in srgb, var(--ac) 5%, color-mix(in srgb, var(--panel) 68%, transparent));
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+}
+
+::selection {
+  background: var(--ac);
+  color: #fff;
+}
+
+.noise-canvas {
+  mix-blend-mode: var(--noise-blend);
+  opacity: var(--noise-opacity);
 }
 
 :root {

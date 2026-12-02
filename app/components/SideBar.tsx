@@ -3,49 +3,45 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export default function SideBar(){
+const links = [
+  { href: "/about", en: "ABOUT" },
+  { href: "/math", en: "MATHEMATIC PROJECT" },
+  { href: "/ai-outreach", en: "AI OUTREACH" },
+  { href: "/graphic", en: "GRAPHIC DESIGN" },
+  { href: "/web", en: "WEB DESIGN" },
+  { href: "/game", en: "GAME DESIGN" },
+];
 
-    const pathname = usePathname();
+export default function SideBar() {
+  const pathname = usePathname();
 
-    const linkClass = (href : string) =>
-        `w-full h-[80px] rounded-lg transition-colors duration-300 hover:scale-105 flex justify-center items-center font-en font-bold text-lg ${
-            pathname === href
-            ? "bg-[#A7B2CC] text-white"
-        : "bg-[#F2F6FF] text-[#5C5C77] outline-2 outline-[#E1E9FC] hover:bg-[#A7B2CC] hover:text-white hover:outline-[#677BAD]"
-        }`;
+  return (
+    <nav className="w-full flex flex-col gap-3" aria-label="主要導覽">
+      {links.map(({ href, en }) => {
+        const active = pathname === href;
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={`group relative isolate flex h-[80px] w-full items-center justify-center overflow-hidden rounded-lg border px-4 text-center transition-all duration-300 hover:-translate-y-0.5 ${
+              active
+                ? "border-[var(--ac)] bg-[var(--ac)] text-white shadow-[0_0_22px_-4px_var(--ac)]"
+                : "border-[var(--line)] bg-[var(--ac-fill)] text-[var(--body)] hover:border-[var(--ac)] hover:text-[var(--ink)]"
+            }`}
+          >
+            {/* hover 時從左側滑入的藍色光帶 */}
+            {!active && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 origin-left scale-x-0 bg-gradient-to-r from-[var(--ac-fill-strong)] to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100"
+              />
+            )}
 
-    return(
-        <div className="w-full flex flex-col gap-4 justify-center ">
-                <Link href="/about">
-                  <div className={linkClass("/about")}>
-                    ABOUT
-                  </div>
-                  </Link>
-
-                <Link href="/math">
-                  <div className={linkClass("/math")}>
-                  MATHEMATIC PROJECT
-                  </div>
-                </Link>
-
-                <Link href="/ai-outreach">
-                  <div className={linkClass("/ai-outreach")}>
-                  AI OUTREACH
-                  </div>
-                </Link>
-
-                <Link href="/graphic">
-                  <div className={linkClass("/graphic")}>
-                  GRAPHIC DESIGN
-                  </div>
-                </Link>
-
-                <Link href="/game">
-                  <div className={linkClass("/game")}>
-                    3D GAME
-                  </div>
-                </Link>
-              </div>
-    )
-
+            <span className="font-en truncate text-[18px] font-bold leading-tight">{en}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
 }
