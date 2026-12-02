@@ -36,7 +36,8 @@ export default function RootLayout({
       <body className="app-bg min-h-full">
         <Noise />
         <div className="relative z-10 w-screen h-screen overflow-y-auto flex flex-col sm:flex-row gap-4 p-4 sm:p-6">
-          <div className="panel rounded-2xl min-w-[250px] w-full sm:w-[250px] h-auto justify-start items-center flex flex-col overflow-x-hidden">
+          {/* 手機版用 contents 讓這層不產生方框，漢堡按鈕與抽屜（fixed）才不會被面板的 backdrop-filter 困住 */}
+          <div className="panel panel-side max-sm:contents rounded-2xl min-w-[250px] w-full sm:w-[250px] h-auto justify-start items-center flex flex-col overflow-x-hidden">
             <MobileSidebarWrapper />
           </div>
           <div className="panel w-full h-full flex sm:flex-1 min-w-[250px] rounded-2xl overflow-hidden relative">

@@ -201,6 +201,13 @@ html.light {
   color: #fff;
 }
 
+@media (max-width: 639px) {
+  .panel-side {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 .noise-canvas {
   mix-blend-mode: var(--noise-blend);
   opacity: var(--noise-opacity);
