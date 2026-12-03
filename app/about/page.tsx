@@ -62,10 +62,6 @@ const skillGroups: { en: string; zh: string; items: Skill[] }[] = [
     en: "Programming Languages", zh: "程式語言",
     items: [{ name: "Python", icon: "python" }, { name: "C++", icon: "cplusplus" }, { name: "C#" }],
   },
-  {
-    en: "Math & Research", zh: "數學與研究工具",
-    items: [{ name: "MATLAB" }, { name: "LaTeX" }, { name: "NumPy" }],
-  },
 ];
 
 export default function About() {
