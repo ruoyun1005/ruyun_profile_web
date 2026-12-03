@@ -35,10 +35,10 @@ export default function MobileSidebarWrapper() {
       {/* Sidebar：手機版 drawer，桌機版正常 */}
       <div className={`
         fixed  left-0 h-full z-20 transition-transform duration-300
-        sm:static sm:translate-x-0 sm:z-auto sm:h-auto sm:flex
+        sm:static sm:translate-x-0 sm:z-auto sm:h-auto sm:flex-1 sm:flex
         bg-[var(--panel)] sm:bg-transparent rounded-2xl min-w-[250px] w-[250px]
         justify-start items-center flex flex-col p-[24px] pt-[24px]
-        overflow-x-hidden
+        overflow-x-hidden overflow-y-auto
         ${open ? 'translate-x-0' : '-translate-x-full'}
       `}>
         <div className="h-[100px] w-[100px] min-h-[100px] min-w-[100px] shrink-0 rounded-full overflow-hidden outline-4 outline-[var(--ac)] duration-300 hover:scale-95">
@@ -61,9 +61,12 @@ export default function MobileSidebarWrapper() {
           <a href={`mailto:${EMAIL}`} aria-label={`寄信給 ${EMAIL}`} className="bg-[var(--ac-fill)] border border-[var(--line)] text-[var(--body)] hover:bg-[var(--ac)] hover:border-[var(--ac)] hover:text-white w-[36px] h-[36px] rounded-full flex justify-center items-center transition-all duration-300 hover:scale-110">
             <Mail size={17} strokeWidth={1.75} />
           </a>
-          <ThemeToggle />
         </div>
         <SideBar />
+        {/* 顏色模式切換固定在側欄左下角 */}
+        <div className="mt-auto self-start pt-6">
+          <ThemeToggle />
+        </div>
       </div>
     </>
   );
