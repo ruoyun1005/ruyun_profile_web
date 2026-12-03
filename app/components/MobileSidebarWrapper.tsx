@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import SideBar from './SideBar';
 import ThemeToggle from './ThemeToggle';
+import AvatarFlip from './AvatarFlip';
 import { Mail } from 'lucide-react';
 import { EMAIL, LINKEDIN } from './contact';
 
@@ -42,9 +43,7 @@ export default function MobileSidebarWrapper() {
         overflow-x-hidden overflow-y-auto
         ${open ? 'translate-x-0' : '-translate-x-full'}
       `}>
-        <div className="h-[100px] w-[100px] min-h-[100px] min-w-[100px] shrink-0 rounded-full overflow-hidden outline-4 outline-[var(--ac)] duration-300 hover:scale-95">
-          <img src="/media/avatar.png" alt="羅如妘的頭像" width={100} height={100} className="block h-full w-full object-cover" />
-        </div>
+        <AvatarFlip />
         <div className="font-zh font-bold text-base mt-4 text-[var(--ink)]">羅如妘</div>
         <div className="font-en text-sm tracking-wider text-[var(--mute)]">Ru yun, Luo</div>
         <div className="flex gap-2 my-4 items-center">
