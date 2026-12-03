@@ -252,7 +252,7 @@ export default function SoftBodyHero() {
       </div>
 
       <div
-        className={`${display.className} pointer-events-none absolute inset-x-6 bottom-6 grid grid-cols-3 items-end text-[10px] tracking-[0.18em] text-[var(--ink)] sm:inset-x-8 sm:bottom-8 sm:text-[11px]`}
+        className="font-en pointer-events-none absolute inset-x-6 bottom-6 grid grid-cols-3 items-end text-[13px] font-bold tracking-[0.3em] text-[var(--ink)] sm:inset-x-8 sm:bottom-8 sm:text-[14px]"
       >
         <span>MATH</span>
         <span className="text-center">DESIGN</span>
