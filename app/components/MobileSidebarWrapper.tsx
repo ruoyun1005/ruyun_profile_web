@@ -34,9 +34,10 @@ export default function MobileSidebarWrapper() {
 
       {/* Sidebar：手機版 drawer，桌機版正常 */}
       <div className={`
-        fixed  left-0 h-full z-20 transition-transform duration-300
+        fixed top-0 left-0 h-full z-20 transition-transform duration-300
         sm:static sm:translate-x-0 sm:z-auto sm:h-auto sm:flex-1 sm:flex
-        bg-[var(--panel)] sm:bg-transparent rounded-2xl min-w-[250px] w-[250px]
+        bg-[color-mix(in_srgb,var(--ac)_6%,var(--panel))] border-r border-[var(--line)] rounded-r-2xl
+        sm:bg-transparent sm:border-0 sm:rounded-2xl min-w-[250px] w-[250px]
         justify-start items-center flex flex-col p-[24px] pt-[24px]
         overflow-x-hidden overflow-y-auto
         ${open ? 'translate-x-0' : '-translate-x-full'}
