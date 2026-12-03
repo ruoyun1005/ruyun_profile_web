@@ -1,4 +1,6 @@
 import BackHomeButton from "../components/BackHomeButton";
+import CopyEmail from "../components/CopyEmail";
+import { EMAIL, LINKEDIN } from "../components/contact";
 
 // 經歷依類型分組；同一職務有多個期間時列在 dates 裡
 type Exp = { role: string; org: string; dates: string[] };
@@ -193,6 +195,23 @@ export default function About() {
                 </ul>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section className="pb-10 xl:col-span-2 xl:row-start-4">
+          <div className="section-title">CONTACT</div>
+          <div className="flex flex-col gap-5 rounded-2xl border border-[var(--line)] bg-[var(--ac-fill)] p-6 sm:p-8">
+            <p className="font-zh m-0 text-[15px] text-[var(--body)]">合作、實習或任何想聊的事，歡迎來信。</p>
+            <CopyEmail email={EMAIL} />
+            {LINKEDIN && (
+              <a
+                href={LINKEDIN}
+                className="font-en inline-flex w-fit min-h-10 items-center rounded-full border border-[var(--line)] px-4 text-[14px] text-[var(--ink)] transition-all duration-200 hover:scale-105 hover:border-[var(--ac)]"
+              >
+                LinkedIn ↗
+              </a>
+            )}
           </div>
         </section>
 

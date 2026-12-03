@@ -34,9 +34,9 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={theme === "dark" ? "切換成淺色" : "切換成深色"}
       title={theme === "dark" ? "淺色" : "深色"}
-      className="group w-[40px] h-[40px] rounded-full flex justify-center items-center border border-[var(--line)] bg-[var(--ac-fill)] text-[var(--body)] transition-all duration-300 hover:scale-110 hover:bg-[var(--ac)] hover:border-[var(--ac)] hover:text-white"
+      className="group w-[36px] h-[36px] rounded-full flex justify-center items-center border border-[var(--line)] bg-[var(--ac-fill)] text-[var(--body)] transition-all duration-300 hover:scale-110 hover:bg-[var(--ac)] hover:border-[var(--ac)] hover:text-white"
     >
-      {theme === "dark" ? <Sun size={19} strokeWidth={1.75} /> : <Moon size={19} strokeWidth={1.75} />}
+      {theme === "dark" ? <Sun size={17} strokeWidth={1.75} /> : <Moon size={17} strokeWidth={1.75} />}
     </button>
   );
 }
