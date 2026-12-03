@@ -29,6 +29,7 @@ export default function Math() {
       title: 'Soft Body Dynamics Simulation',
       desc: '以 C++ 與 OpenGL 實作的 3D 質點－彈簧軟體模擬器，參考 Desbrun、Schröder 與 Barr（1999）〈Interactive Animation of Structured Deformable Objects〉。將物體離散成質點與彈簧網格，計算彈簧回復力、重力與碰撞反彈，並以數值積分逐步推進物體的變形與運動。',
       tags: ['Mass-Spring', 'Numerical Integration', 'C++ / OpenGL'],
+      advisor: 'Prof. Pu-Zhao Kow',
       repo: 'https://github.com/ruoyun1005/Soft-Body-Dynamics-Simulation',
       media: '/media/softbody-demo.gif',
     },
