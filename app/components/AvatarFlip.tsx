@@ -27,6 +27,8 @@ export default function AvatarFlip() {
         </span>
         <span className={`${face} [transform:rotateY(180deg)]`}>
           <img src="/media/avatar-photo-large.jpg" alt="羅如妘的照片" width={100} height={100} className="block h-full w-full object-cover" />
+          {/* 跟插畫圖檔一樣的深色內框 */}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_0_3px_#1c1c24]" />
         </span>
       </span>
     </button>
