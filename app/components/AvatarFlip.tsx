@@ -26,7 +26,7 @@ export default function AvatarFlip() {
           <img src="/media/avatar.png" alt="羅如妘的插畫頭像" width={100} height={100} className="block h-full w-full object-cover" />
         </span>
         <span className={`${face} [transform:rotateY(180deg)]`}>
-          <img src="/media/avatar-photo.jpg" alt="羅如妘的照片" width={100} height={100} className="block h-full w-full object-cover" />
+          <img src="/media/avatar-photo-large.jpg" alt="羅如妘的照片" width={100} height={100} className="block h-full w-full object-cover" />
         </span>
       </span>
     </button>
