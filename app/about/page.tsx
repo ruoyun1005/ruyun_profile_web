@@ -141,6 +141,7 @@ export default function About() {
             {experienceGroups.map((g) => (
               <div key={g.title}>
                 <div className="font-zh mb-1 flex items-center gap-2 text-[13px] font-bold text-[var(--ink)]">
+                  <span aria-hidden="true" className="h-3.5 w-1 rounded-full bg-[var(--ac)]" />
                   {g.title}
                 </div>
                 <ul className="m-0 list-none p-0">
